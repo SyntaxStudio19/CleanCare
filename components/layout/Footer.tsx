@@ -101,7 +101,7 @@ const Footer: React.FC = () => {
                             <div className="space-y-2">
                                 {BUSINESS_INFO.locations.map((location) => (
                                     <div key={location.id} className="flex items-start space-x-3 text-sm text-[var(--gray-dark)]">
-                                        <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0 text-[var(--blue-accent)]" />
+                                        <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
                                         <div>
                                             <p className="font-medium text-[var(--navy-primary)]">{location.name}</p>
                                             <p className="text-xs">{location.address}</p>

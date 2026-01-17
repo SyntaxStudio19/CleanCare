@@ -89,7 +89,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
                 {/* CTA Button */}
                 <Button
-                    variant="secondary"
+                    variant="white"
                     size="sm"
                     className="w-full"
                     onClick={onViewDetails}

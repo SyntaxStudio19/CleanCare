@@ -265,7 +265,6 @@ export const FAQ_ITEMS = [
 export const NAVIGATION_LINKS = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Membership", href: "/membership" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
 ];

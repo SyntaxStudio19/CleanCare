@@ -46,23 +46,19 @@ const Header: React.FC = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-20">
                         {/* Logo */}
-                        <Link href="/" className="flex items-center space-x-2 group">
+                        <Link href="/" className="flex items-center space-x-3 group">
                             <motion.div
                                 whileHover={{ scale: 1.05 }}
-                                className="relative"
+                                className="w-12 h-12 rounded-full bg-gradient-sky flex items-center justify-center"
                             >
-                                <div className="w-12 h-12 rounded-full bg-gradient-sky flex items-center justify-center">
-                                    <span className="text-2xl font-bold text-[var(--navy-primary)]">C</span>
-                                </div>
+                                <span className="text-2xl font-bold text-[var(--navy-primary)]">C</span>
                             </motion.div>
-                            <div>
-                                <h1 className="text-2xl font-bold text-white font-[var(--font-heading)]">
-                                    CleanCare
-                                </h1>
-                                <p className="text-xs text-[var(--white)] font-medium">
-                                    White Glove Service
-                                </p>
-                            </div>
+                            <h1
+                                className="text-2xl font-bold"
+                                style={{ color: '#FFFFFF' }}
+                            >
+                                CleanCare
+                            </h1>
                         </Link>
 
                         {/* Desktop Navigation */}

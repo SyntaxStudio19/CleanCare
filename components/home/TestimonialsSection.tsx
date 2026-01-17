@@ -62,7 +62,7 @@ const TestimonialsSection: React.FC = () => {
                 </motion.div>
 
                 {/* Testimonial Carousel */}
-                <div className="relative">
+                <div className="relative min-h-[400px] md:min-h-[350px]">
                     <AnimatePresence initial={false} custom={direction}>
                         <motion.div
                             key={currentIndex}
@@ -75,7 +75,7 @@ const TestimonialsSection: React.FC = () => {
                                 x: { type: "spring", stiffness: 300, damping: 30 },
                                 opacity: { duration: 0.2 },
                             }}
-                            className="w-full"
+                            className="w-full absolute"
                         >
                             <div className="bg-[var(--off-white)] rounded-3xl p-8 md:p-12 border-2 border-[var(--blue-accent)]">
                                 {/* Quote Icon */}
@@ -134,8 +134,8 @@ const TestimonialsSection: React.FC = () => {
                                         setCurrentIndex(index);
                                     }}
                                     className={`h-3 rounded-full transition-all duration-300 ${index === currentIndex
-                                            ? "bg-[var(--navy-primary)] w-8"
-                                            : "bg-[var(--gray-light)] hover:bg-[var(--gray-medium)] w-3"
+                                        ? "bg-[var(--navy-primary)] w-8"
+                                        : "bg-[var(--gray-light)] hover:bg-[var(--gray-medium)] w-3"
                                         }`}
                                     aria-label={`Go to testimonial ${index + 1}`}
                                 />

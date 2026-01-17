@@ -37,7 +37,7 @@ const CTASection: React.FC = () => {
                             href={`tel:${BUSINESS_INFO.contact.phones.primaryRaw}`}
                             className="inline-flex items-center space-x-2"
                         >
-                            <Button variant="secondary" size="lg">
+                            <Button variant="white" size="lg">
                                 <Phone className="w-5 h-5 mr-2" />
                                 Call Us Now
                             </Button>
