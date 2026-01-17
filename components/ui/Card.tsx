@@ -14,7 +14,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         const variants = {
             default: "bg-white shadow-[var(--shadow-md)] border border-[var(--gray-light)]",
             glass: "glassmorphism backdrop-blur-lg",
-            gradient: "bg-gradient-navy-cyan text-white",
+            gradient: "bg-gradient-navy-blue text-white",
         };
 
         const hoverStyles = hover ? "card-hover cursor-pointer" : "";

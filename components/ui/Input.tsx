@@ -29,10 +29,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                     className={cn(
                         "w-full px-4 py-3 rounded-lg border-2 transition-all duration-200",
                         "bg-white text-[var(--navy-primary)] placeholder:text-[var(--gray-medium)]",
-                        "focus:outline-none focus:ring-2 focus:ring-[var(--cyan-accent)] focus:border-transparent",
+                        "focus:outline-none focus:ring-2 focus:ring-[var(--blue-accent)] focus:border-transparent",
                         error
                             ? "border-red-500 focus:ring-red-500"
-                            : "border-[var(--gray-light)] hover:border-[var(--cyan-accent)]",
+                            : "border-[var(--gray-light)] hover:border-[var(--blue-accent)]",
                         "disabled:bg-[var(--off-white)] disabled:cursor-not-allowed",
                         className
                     )}
@@ -82,10 +82,10 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                     className={cn(
                         "w-full px-4 py-3 rounded-lg border-2 transition-all duration-200 resize-none",
                         "bg-white text-[var(--navy-primary)] placeholder:text-[var(--gray-medium)]",
-                        "focus:outline-none focus:ring-2 focus:ring-[var(--cyan-accent)] focus:border-transparent",
+                        "focus:outline-none focus:ring-2 focus:ring-[var(--blue-accent)] focus:border-transparent",
                         error
                             ? "border-red-500 focus:ring-red-500"
-                            : "border-[var(--gray-light)] hover:border-[var(--cyan-accent)]",
+                            : "border-[var(--gray-light)] hover:border-[var(--blue-accent)]",
                         "disabled:bg-[var(--off-white)] disabled:cursor-not-allowed",
                         className
                     )}
@@ -137,10 +137,10 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                     className={cn(
                         "w-full px-4 py-3 rounded-lg border-2 transition-all duration-200",
                         "bg-white text-[var(--navy-primary)] cursor-pointer",
-                        "focus:outline-none focus:ring-2 focus:ring-[var(--cyan-accent)] focus:border-transparent",
+                        "focus:outline-none focus:ring-2 focus:ring-[var(--blue-accent)] focus:border-transparent",
                         error
                             ? "border-red-500 focus:ring-red-500"
-                            : "border-[var(--gray-light)] hover:border-[var(--cyan-accent)]",
+                            : "border-[var(--gray-light)] hover:border-[var(--blue-accent)]",
                         "disabled:bg-[var(--off-white)] disabled:cursor-not-allowed",
                         className
                     )}

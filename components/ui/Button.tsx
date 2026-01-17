@@ -2,7 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: "primary" | "secondary" | "ghost" | "gold";
+    variant?: "primary" | "secondary" | "ghost" | "white";
     size?: "sm" | "md" | "lg";
     isLoading?: boolean;
     children: React.ReactNode;
@@ -13,10 +13,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
         const variants = {
-            primary: "bg-[var(--navy-primary)] text-white hover:bg-[var(--navy-dark)] focus:ring-[var(--cyan-accent)] shadow-md hover:shadow-lg",
-            secondary: "border-2 border-[var(--cyan-accent)] text-[var(--cyan-accent)] hover:bg-[var(--cyan-accent)] hover:text-white focus:ring-[var(--cyan-accent)]",
+            primary: "bg-[var(--navy-primary)] text-white hover:bg-[var(--navy-dark)] focus:ring-[var(--blue-accent)] shadow-md hover:shadow-lg",
+            secondary: "border-2 border-[var(--blue-accent)] text-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white focus:ring-[var(--blue-accent)]",
             ghost: "text-[var(--navy-primary)] hover:bg-[var(--off-white)] focus:ring-[var(--navy-primary)]",
-            gold: "bg-gradient-gold text-[var(--navy-primary)] hover:shadow-[var(--glow-gold)] focus:ring-[var(--gold-highlight)] font-semibold",
+            white: "bg-white text-[var(--navy-primary)] hover:bg-[var(--off-white)] border-2 border-[var(--blue-accent)] focus:ring-[var(--blue-accent)] font-semibold shadow-md hover:shadow-lg",
         };
 
         const sizes = {
