@@ -1,0 +1,141 @@
+import React from "react";
+import { cn } from "@/lib/utils";
+
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+    variant?: "default" | "glass" | "gradient";
+    hover?: boolean;
+    children: React.ReactNode;
+}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+    ({ className, variant = "default", hover = false, children, ...props }, ref) => {
+        const baseStyles = "rounded-xl transition-all duration-300";
+
+        const variants = {
+            default: "bg-white shadow-[var(--shadow-md)] border border-[var(--gray-light)]",
+            glass: "glassmorphism backdrop-blur-lg",
+            gradient: "bg-gradient-navy-cyan text-white",
+        };
+
+        const hoverStyles = hover ? "card-hover cursor-pointer" : "";
+
+        return (
+            <div
+                ref={ref}
+                className={cn(
+                    baseStyles,
+                    variants[variant],
+                    hoverStyles,
+                    className
+                )}
+                {...props}
+            >
+                {children}
+            </div>
+        );
+    }
+);
+
+Card.displayName = "Card";
+
+export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+    children: React.ReactNode;
+}
+
+const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
+    ({ className, children, ...props }, ref) => {
+        return (
+            <div
+                ref={ref}
+                className={cn("p-6 pb-4", className)}
+                {...props}
+            >
+                {children}
+            </div>
+        );
+    }
+);
+
+CardHeader.displayName = "CardHeader";
+
+export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+    children: React.ReactNode;
+}
+
+const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
+    ({ className, children, ...props }, ref) => {
+        return (
+            <h3
+                ref={ref}
+                className={cn("text-2xl font-bold text-[var(--navy-primary)]", className)}
+                {...props}
+            >
+                {children}
+            </h3>
+        );
+    }
+);
+
+CardTitle.displayName = "CardTitle";
+
+export interface CardDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
+    children: React.ReactNode;
+}
+
+const CardDescription = React.forwardRef<HTMLParagraphElement, CardDescriptionProps>(
+    ({ className, children, ...props }, ref) => {
+        return (
+            <p
+                ref={ref}
+                className={cn("text-[var(--gray-dark)] mt-2", className)}
+                {...props}
+            >
+                {children}
+            </p>
+        );
+    }
+);
+
+CardDescription.displayName = "CardDescription";
+
+export interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {
+    children: React.ReactNode;
+}
+
+const CardContent = React.forwardRef<HTMLDivElement, CardContentProps>(
+    ({ className, children, ...props }, ref) => {
+        return (
+            <div
+                ref={ref}
+                className={cn("p-6 pt-0", className)}
+                {...props}
+            >
+                {children}
+            </div>
+        );
+    }
+);
+
+CardContent.displayName = "CardContent";
+
+export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+    children: React.ReactNode;
+}
+
+const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
+    ({ className, children, ...props }, ref) => {
+        return (
+            <div
+                ref={ref}
+                className={cn("p-6 pt-0 flex items-center", className)}
+                {...props}
+            >
+                {children}
+            </div>
+        );
+    }
+);
+
+CardFooter.displayName = "CardFooter";
+
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };
