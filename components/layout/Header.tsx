@@ -5,12 +5,13 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { NAVIGATION_LINKS, BUSINESS_INFO } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 import Button from "@/components/ui/Button";
+import BookingModal from "@/components/contact/BookingModal";
 
 const Header: React.FC = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
     // Handle scroll effect
     useEffect(() => {
@@ -85,7 +86,7 @@ const Header: React.FC = () => {
                                     {BUSINESS_INFO.contact.phones.primary}
                                 </span>
                             </a>
-                            <Button variant="white" size="sm">
+                            <Button variant="white" size="sm" onClick={() => setIsBookingModalOpen(true)}>
                                 Book Now
                             </Button>
                         </div>
@@ -192,7 +193,10 @@ const Header: React.FC = () => {
                                 </div>
 
                                 {/* CTA Button */}
-                                <Button variant="white" size="lg" className="w-full">
+                                <Button variant="white" size="lg" className="w-full" onClick={() => {
+                                    setIsBookingModalOpen(true);
+                                    setIsMobileMenuOpen(false);
+                                }}>
                                     Book Service Now
                                 </Button>
                             </div>
@@ -200,6 +204,12 @@ const Header: React.FC = () => {
                     </>
                 )}
             </AnimatePresence>
+
+            {/* Booking Modal */}
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+            />
         </>
     );
 };

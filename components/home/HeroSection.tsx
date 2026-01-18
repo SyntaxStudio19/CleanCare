@@ -1,11 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
+import BookingModal from "@/components/contact/BookingModal";
 
 const HeroSection: React.FC = () => {
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
     const scrollToServices = () => {
         const servicesSection = document.getElementById("services");
         if (servicesSection) {
@@ -83,7 +86,7 @@ const HeroSection: React.FC = () => {
                         transition={{ duration: 0.8, delay: 0.8 }}
                         className="flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
-                        <Button variant="white" size="lg" className="group">
+                        <Button variant="white" size="lg" className="group" onClick={() => setIsBookingModalOpen(true)}>
                             Book Service Now
                             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </Button>
@@ -144,6 +147,12 @@ const HeroSection: React.FC = () => {
                     />
                 </motion.div>
             </motion.div>
+
+            {/* Booking Modal */}
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+            />
         </section>
     );
 };

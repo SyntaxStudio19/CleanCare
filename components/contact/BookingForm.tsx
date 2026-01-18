@@ -17,7 +17,12 @@ interface FormData {
     message: string;
 }
 
-const BookingForm: React.FC = () => {
+interface BookingFormProps {
+    isModal?: boolean;
+    onSuccess?: () => void;
+}
+
+const BookingForm: React.FC<BookingFormProps> = ({ isModal = false, onSuccess }) => {
     const [formData, setFormData] = useState<FormData>({
         name: "",
         email: "",
@@ -61,9 +66,154 @@ const BookingForm: React.FC = () => {
                 message: "",
             });
             setSubmitStatus("idle");
-        }, 3000);
+
+            // Call onSuccess callback if provided (for modal)
+            if (onSuccess) {
+                onSuccess();
+            }
+        }, 2000);
     };
 
+    // Render just the form content for modal, or full section for page
+    const formContent = (
+        <>
+            {/* Section Header */}
+            {!isModal && (
+                <div className="text-center mb-10">
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[var(--navy-primary)] mb-4">
+                        Book a Service
+                    </h2>
+                    <p className="text-[var(--gray-dark)]">
+                        Fill out the form below and we'll get back to you shortly
+                    </p>
+                </div>
+            )}
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 border-2 border-[var(--gray-light)] shadow-lg">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    {/* Name */}
+                    <Input
+                        label="Full Name"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        placeholder="John Doe"
+                    />
+
+                    {/* Email */}
+                    <Input
+                        label="Email Address"
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        placeholder="john@example.com"
+                    />
+
+                    {/* Phone */}
+                    <Input
+                        label="Phone Number"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        required
+                        placeholder="0906-777-5007"
+                    />
+
+                    {/* Service */}
+                    <div>
+                        <label className="block text-sm font-medium text-[var(--navy-primary)] mb-2">
+                            Service Type
+                        </label>
+                        <select
+                            name="service"
+                            value={formData.service}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-4 py-3 rounded-lg border-2 border-[var(--gray-light)] focus:border-[var(--blue-accent)] focus:ring-2 focus:ring-[var(--blue-accent)]/20 transition-colors text-[var(--navy-primary)]"
+                        >
+                            <option value="">Select a service</option>
+                            {SERVICES.map((service) => (
+                                <option key={service.id} value={service.id}>
+                                    {service.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    {/* Date */}
+                    <Input
+                        label="Preferred Date"
+                        type="date"
+                        name="date"
+                        value={formData.date}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    {/* Time */}
+                    <Input
+                        label="Preferred Time"
+                        type="time"
+                        name="time"
+                        value={formData.time}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+
+                {/* Message */}
+                <div className="mb-6">
+                    <label className="block text-sm font-medium text-[var(--navy-primary)] mb-2">
+                        Special Instructions (Optional)
+                    </label>
+                    <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={4}
+                        placeholder="Any special requests or instructions..."
+                        className="w-full px-4 py-3 rounded-lg border-2 border-[var(--gray-light)] focus:border-[var(--blue-accent)] focus:ring-2 focus:ring-[var(--blue-accent)]/20 transition-colors text-[var(--navy-primary)] resize-none"
+                    />
+                </div>
+
+                {/* Submit Button */}
+                <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    isLoading={isSubmitting}
+                >
+                    <Send className="w-5 h-5 mr-2" />
+                    {isSubmitting ? "Submitting..." : "Submit Booking Request"}
+                </Button>
+
+                {/* Success Message */}
+                {submitStatus === "success" && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-4 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-center"
+                    >
+                        ✓ Booking request submitted successfully! We'll contact you soon.
+                    </motion.div>
+                )}
+            </form>
+        </>
+    );
+
+    // If modal mode, return just the content
+    if (isModal) {
+        return <div className="max-w-3xl mx-auto">{formContent}</div>;
+    }
+
+    // Otherwise, return full section
     return (
         <section className="py-20 bg-[var(--off-white)]">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,132 +223,7 @@ const BookingForm: React.FC = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    {/* Section Header */}
-                    <div className="text-center mb-10">
-                        <h2 className="text-3xl sm:text-4xl font-bold text-[var(--navy-primary)] mb-4 font-[var(--font-heading)]">
-                            Book a Service
-                        </h2>
-                        <p className="text-[var(--gray-dark)]">
-                            Fill out the form below and we'll get back to you shortly
-                        </p>
-                    </div>
-
-                    {/* Form */}
-                    <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 border-2 border-[var(--gray-light)] shadow-lg">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                            {/* Name */}
-                            <Input
-                                label="Full Name"
-                                type="text"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                                placeholder="John Doe"
-                            />
-
-                            {/* Email */}
-                            <Input
-                                label="Email Address"
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                                placeholder="john@example.com"
-                            />
-
-                            {/* Phone */}
-                            <Input
-                                label="Phone Number"
-                                type="tel"
-                                name="phone"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                required
-                                placeholder="0906-777-5007"
-                            />
-
-                            {/* Service */}
-                            <div>
-                                <label className="block text-sm font-medium text-[var(--navy-primary)] mb-2">
-                                    Service Type
-                                </label>
-                                <select
-                                    name="service"
-                                    value={formData.service}
-                                    onChange={handleChange}
-                                    required
-                                    className="w-full px-4 py-3 rounded-lg border-2 border-[var(--gray-light)] focus:border-[var(--blue-accent)] focus:ring-2 focus:ring-[var(--blue-accent)]/20 transition-colors text-[var(--navy-primary)]"
-                                >
-                                    <option value="">Select a service</option>
-                                    {SERVICES.map((service) => (
-                                        <option key={service.id} value={service.id}>
-                                            {service.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* Date */}
-                            <Input
-                                label="Preferred Date"
-                                type="date"
-                                name="date"
-                                value={formData.date}
-                                onChange={handleChange}
-                                required
-                            />
-
-                            {/* Time */}
-                            <Input
-                                label="Preferred Time"
-                                type="time"
-                                name="time"
-                                value={formData.time}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        {/* Message */}
-                        <div className="mb-6">
-                            <label className="block text-sm font-medium text-[var(--navy-primary)] mb-2">
-                                Special Instructions (Optional)
-                            </label>
-                            <textarea
-                                name="message"
-                                value={formData.message}
-                                onChange={handleChange}
-                                rows={4}
-                                placeholder="Any special requests or instructions..."
-                                className="w-full px-4 py-3 rounded-lg border-2 border-[var(--gray-light)] focus:border-[var(--blue-accent)] focus:ring-2 focus:ring-[var(--blue-accent)]/20 transition-colors text-[var(--navy-primary)] resize-none"
-                            />
-                        </div>
-
-                        {/* Submit Button */}
-                        <Button
-                            type="submit"
-                            variant="primary"
-                            size="lg"
-                            className="w-full"
-                            isLoading={isSubmitting}
-                        >
-                            <Send className="w-5 h-5 mr-2" />
-                            {isSubmitting ? "Submitting..." : "Submit Booking Request"}
-                        </Button>
-
-                        {/* Success Message */}
-                        {submitStatus === "success" && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="mt-4 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-center"
-                            >
-                                ✓ Booking request submitted successfully! We'll contact you soon.
-                            </motion.div>
-                        )}
-                    </form>
+                    {formContent}
                 </motion.div>
             </div>
         </section>

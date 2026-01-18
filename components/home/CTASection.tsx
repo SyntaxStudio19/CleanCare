@@ -1,12 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { BUSINESS_INFO } from "@/lib/constants";
+import BookingModal from "@/components/contact/BookingModal";
 
 const CTASection: React.FC = () => {
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
     return (
         <section className="py-20 lg:py-32 bg-white border-t border-[var(--gray-light)]">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -29,7 +32,7 @@ const CTASection: React.FC = () => {
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                        <Button variant="white" size="lg" className="group">
+                        <Button variant="white" size="lg" className="group" onClick={() => setIsBookingModalOpen(true)}>
                             Book Service Now
                             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </Button>
@@ -69,6 +72,12 @@ const CTASection: React.FC = () => {
                     </motion.div>
                 </motion.div>
             </div>
+
+            {/* Booking Modal */}
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+            />
         </section>
     );
 };
