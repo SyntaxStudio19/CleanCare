@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { NAVIGATION_LINKS, BUSINESS_INFO } from "@/lib/constants";
@@ -50,16 +51,27 @@ const Header: React.FC = () => {
                         <Link href="/" className="flex items-center space-x-3 group">
                             <motion.div
                                 whileHover={{ scale: 1.05 }}
-                                className="w-12 h-12 rounded-full bg-gradient-sky flex items-center justify-center"
+                                className="relative w-12 h-12"
                             >
-                                <span className="text-2xl font-bold text-[var(--navy-primary)]">C</span>
+                                <Image
+                                    src="/logo.png"
+                                    alt="CleanCare Logo"
+                                    width={48}
+                                    height={48}
+                                    className="object-contain"
+                                />
                             </motion.div>
-                            <h1
-                                className="text-2xl font-bold"
-                                style={{ color: '#FFFFFF' }}
-                            >
-                                CleanCare
-                            </h1>
+                            <div>
+                                <h1
+                                    className="text-2xl font-bold"
+                                    style={{ color: '#FFFFFF' }}
+                                >
+                                    CleanCare
+                                </h1>
+                                <p className="text-xs text-white font-medium">
+                                    Laundry Services
+                                </p>
+                            </div>
                         </Link>
 
                         {/* Desktop Navigation */}
@@ -148,15 +160,21 @@ const Header: React.FC = () => {
                                         onClick={() => setIsMobileMenuOpen(false)}
                                         className="flex items-center space-x-2"
                                     >
-                                        <div className="w-12 h-12 rounded-full bg-gradient-sky flex items-center justify-center">
-                                            <span className="text-2xl font-bold text-[var(--navy-primary)]">C</span>
+                                        <div className="relative w-12 h-12">
+                                            <Image
+                                                src="/logo.png"
+                                                alt="CleanCare Logo"
+                                                width={48}
+                                                height={48}
+                                                className="object-contain"
+                                            />
                                         </div>
                                         <div>
-                                            <h2 className="text-2xl font-bold text-[var(--navy-primary)] font-[var(--font-heading)]">
+                                            <h2 className="text-2xl font-bold text-[var(--navy-primary)]">
                                                 CleanCare
                                             </h2>
-                                            <p className="text-xs text-[var(--white)] font-medium">
-                                                White Glove Service
+                                            <p className="text-xs text-[var(--navy-primary)] font-medium">
+                                                Laundry Services
                                             </p>
                                         </div>
                                     </Link>

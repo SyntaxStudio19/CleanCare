@@ -18,22 +18,6 @@ const HeroSection: React.FC = () => {
 
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
-            {/* Video Background - Hidden, keeping structure for future use */}
-            <div className="absolute inset-0 z-0 hidden">
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                    poster="/images/hero-fallback.jpg"
-                >
-                    <source src="/videos/hero-background.mp4" type="video/mp4" />
-                </video>
-                {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--navy-dark)]/80 to-[var(--navy-primary)]/70" />
-            </div>
-
             {/* Content */}
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
                 <motion.div

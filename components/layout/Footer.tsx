@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram } from "lucide-react";
 import { NAVIGATION_LINKS, BUSINESS_INFO } from "@/lib/constants";
@@ -15,12 +16,18 @@ const Footer: React.FC = () => {
                     {/* Company Info */}
                     <div className="space-y-4">
                         <div className="flex items-center space-x-2">
-                            <div className="w-12 h-12 rounded-full bg-gradient-sky flex items-center justify-center">
-                                <span className="text-2xl font-bold text-[var(--navy-primary)]">C</span>
+                            <div className="relative w-12 h-12">
+                                <Image
+                                    src="/logo.png"
+                                    alt="CleanCare Logo"
+                                    width={48}
+                                    height={48}
+                                    className="object-contain"
+                                />
                             </div>
                             <div>
-                                <h3 className="text-xl font-bold font-[var(--font-heading)]">CleanCare</h3>
-                                <p className="text-xs text-[var(--white)]">White Glove Service</p>
+                                <h3 className="text-xl font-bold">CleanCare</h3>
+                                <p className="text-xs text-[var(--navy-primary)] font-medium">Laundry Services</p>
                             </div>
                         </div>
                         <p className="text-sm text-[var(--gray-dark)] leading-relaxed">
